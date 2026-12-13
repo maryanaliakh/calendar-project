@@ -1,14 +1,18 @@
 const express = require('express');
-const {Client} = require('pg');
+const { Pool } = require('pg');
 const cors = require('cors');
 require('dotenv').config({ path: '../client/.env' });
 
 
 const app = express();
-app.use(cors());
+app.use(cors({
+    origin: (process.env.FRONTEND_URL || "http://localhost:5173").split(",").map(url => url.trim())
+}));
 app.use(express.json());
 
-const db = new Client({
+const db = new Pool(process.env.DATABASE_URL ? {
+    connectionString: process.env.DATABASE_URL
+} : {
     host: process.env.POSTGRES_HOST,
     port: Number(process.env.POSTGRES_PORT),
     user: process.env.POSTGRES_USER,
@@ -19,7 +23,7 @@ const db = new Client({
 
 const connectDb = async () => {
     try {
-        await db.connect();
+        await db.query('SELECT 1');
         console.log('Database connected');
     } catch (err) {
         console.error('Database connection error', err.stack);
@@ -68,7 +72,7 @@ app.post('/notes/:month/:day', (req, res)=>{
 
     const sql = "INSERT INTO notes (notes, date, status) VALUES ($1, $2, $3) RETURNING *";
 
-    const values = [note, "2025-" + month + "-" + day, status];
+    const values = [note, new Date().getFullYear() + "-" + month + "-" + day, status];
 
     db.query(sql, values)
         .then(result => {
@@ -101,7 +105,7 @@ app.post('/notes', async (req, res)=>{
             }
 
             if(inProgress.length){
-                const checkedQuery = await db.query("UPDATE notes SET status = 'inProgress' WHERE id = ANY($1::int[]) RETURNING *", [inProgress]);
+                const checkedQuery = await db.query("UPDATE notes SET status = 'InProgress' WHERE id = ANY($1::int[]) RETURNING *", [inProgress]);
                 allRows.push(...checkedQuery.rows)
             }
 
@@ -127,6 +131,6 @@ app.get('/deleted', (req, res) => {
 })
 
 
-app.listen(1234, ()=>{
+app.listen(process.env.PORT || 1234, "0.0.0.0", ()=>{
     console.log("Listen port: http://localhost:1234/")
 })

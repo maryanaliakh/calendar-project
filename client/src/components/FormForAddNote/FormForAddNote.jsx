@@ -44,7 +44,7 @@ function FormForAddNote({ indexMonth, onClose, setIsNotes }) {
                         .then(data => {
                             const filtered = data.filter(note => {
                                 const d = new Date(note.date);
-                                return d.getMonth() === indexMonth && d.getFullYear() === 2025;
+                                return d.getMonth() === indexMonth && d.getFullYear() === new Date().getFullYear();
                             });
                             setIsNotes(filtered);
                         })

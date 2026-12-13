@@ -34,7 +34,7 @@ function Year() {
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.4 }}
         >
-            <h1 style={{color: "darkred"}}>2025</h1>
+            <h1 style={{color: "darkred"}}>{new Date().getFullYear()}</h1>
             {[0,1,2,3].map(row=> (
                 <div className="month-row" key={`${row}`}>
             {[0,1,2].map(col => {

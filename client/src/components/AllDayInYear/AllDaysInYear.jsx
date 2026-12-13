@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 function AllDaysInYear({ name, indexMonth, days, daysOfWeek, currentDay, currentMonth }) {
     const currentMonthNumber = indexMonth + 1;
-    const thisMonthDays = days.filter(day => day.month === currentMonthNumber && day.year === 2025);
+    const thisMonthDays = days.filter(day => day.month === currentMonthNumber && day.year === new Date().getFullYear());
     const firstDay = thisMonthDays.find(day => day.day_of_month === 1);
     const emptyCellsCount = firstDay ? Math.max(0, firstDay.number_day_in_week) : 0;
     const emptyCellsBefore = Array(emptyCellsCount).fill(null);

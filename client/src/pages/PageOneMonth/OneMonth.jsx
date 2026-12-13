@@ -26,7 +26,7 @@ function OneMonth() {
             .then(data => {
                 const filtered = data.filter(note => {
                     const d = new Date(note.date);
-                    return d.getMonth() === indexMonth && d.getFullYear() === 2025;
+                    return d.getMonth() === indexMonth && d.getFullYear() === new Date().getFullYear();
                 });
                 setIsNotes(filtered);
             })
@@ -61,7 +61,7 @@ function OneMonth() {
             .catch(console.error);
     }, []);
 
-    const currentMonthDays = days.filter(d => d.month === indexMonth + 1 && d.year === 2025);
+    const currentMonthDays = days.filter(d => d.month === indexMonth + 1 && d.year === new Date().getFullYear());
     const firstDay = currentMonthDays.find(d => d.day_of_month === 1);
     const offset = firstDay ? (firstDay.number_day_in_week % 7) : 0;
     const empty = Array(offset).fill(null);
@@ -86,13 +86,13 @@ function OneMonth() {
                                     alt="Back"
                                     style={{ width: "18px", marginRight: "7px", height: "18px" }}
                                 />
-                                2025
+                                {new Date().getFullYear()}
                             </a>
                             <IconPlus indexMonth={indexMonth} setIsNotes={setIsNotes}/>
                         </div>
 
                     <h3>
-                        {new Date(2025, indexMonth).toLocaleString('en-US', { month: 'long' }).toUpperCase()}
+                        {new Date(new Date().getFullYear(), indexMonth).toLocaleString('en-US', { month: 'long' }).toUpperCase()}
                     </h3>
 
                     <div className="oneMonthWeekdays">
